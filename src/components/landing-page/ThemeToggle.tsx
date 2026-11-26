@@ -20,7 +20,7 @@ export default function ThemeToggle() {
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="glass-surface pointer-events-auto fixed right-4 bottom-4 top-auto z-[110] inline-flex h-11 items-center gap-2 rounded-full p-1.5 pr-3 text-stone-700 shadow-lg shadow-stone-900/10 transition-colors dark:text-stone-100 sm:right-5 sm:bottom-auto sm:top-5"
+      className="glass-surface pointer-events-auto fixed bottom-4 right-4 top-auto z-[110] inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full p-1.5 text-stone-700 shadow-lg shadow-stone-900/10 transition-colors dark:text-stone-100 sm:bottom-auto sm:right-5 sm:top-5 sm:w-auto sm:justify-start sm:pr-3"
     >
       <span className="grid h-8 w-8 place-items-center rounded-full bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900">
         {isDark ? (
