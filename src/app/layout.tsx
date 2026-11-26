@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "next-themes";
 import Loader from "@/components/landing-page/Loader";
 import Noise from "@/components/landing-page/Noise";
 
-const figTree = Figtree({
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
+const geist = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -27,24 +27,24 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={`${figTree.className} antialiased`}>
+      <body className={`${geist.className} antialiased`}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="light"
+            defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
           >
             <Suspense fallback={<Loader />}>
-              <div className="relative z-0 min-h-screen bg-stone-100 text-stone-950 dark:bg-stone-900 dark:text-stone-300">
+              <div className="relative z-0 min-h-screen bg-[#f1ece2] text-stone-950 dark:bg-[#211f1c] dark:text-stone-300">
                 <Noise
                   patternSize={250}
                   patternScaleX={1}
                   patternScaleY={1}
-                  patternRefreshInterval={2}
-                  patternAlpha={20}
+                  patternRefreshInterval={4}
+                  patternAlpha={9}
                 />
 
-                <div className="pointer-events-none absolute inset-0 z-[-2] bg-stone-200 opacity-50 [mask-image:radial-gradient(circle_at_center,transparent_50%,gray_100%)] dark:bg-stone-900" />
+                <div className="pointer-events-none absolute inset-0 z-[-2] bg-[radial-gradient(ellipse_at_50%_20%,rgba(255,255,255,0.55),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(255,255,255,0.045),transparent_65%)]" />
                 {children}
               </div>
             </Suspense>

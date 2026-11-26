@@ -67,7 +67,7 @@ export default function NumberedSection({
         className={`flex w-full flex-col px-5 py-10 max-lg:gap-6 max-lg:border-b sm:px-8 lg:h-screen lg:justify-between lg:px-2 lg:py-16 lg:pr-20 ${index === 3 ? "" : "lg:border-r border-stone-400/60 dark:border-stone-300/30"}`}
       >
         <div className={isEven ? "lg:order-2" : ""}>
-          <h2 className="font-serif text-3xl sm:text-4xl">{title}</h2>
+          <h2 className="font-serif text-4xl sm:text-6xl">{title}</h2>
         </div>
 
         <div className={isEven ? "lg:order-1" : "lg:mt-auto"}>

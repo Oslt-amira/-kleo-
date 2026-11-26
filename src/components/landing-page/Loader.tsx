@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Noise from "./Noise"; // adjust this import path as needed
 
 const Loader = () => (
-  <div className="loader fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-stone-950">
+  <div className="loader fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-stone-950">
     <Noise
       patternSize={250}
       patternScaleX={1}
@@ -29,10 +29,10 @@ const Loader = () => (
     >
       <Image
         src="/kleoLogo1.svg"
-        alt="Main"
+        alt=""
         width={100}
         height={100}
-        className="opacity-75 filter dark:invert"
+        className="opacity-75 filter dark:brightness-0 dark:invert"
         unoptimized
       />
     </motion.div>

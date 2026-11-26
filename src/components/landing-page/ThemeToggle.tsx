@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 
 export default function ThemeToggle() {
@@ -9,7 +9,7 @@ export default function ThemeToggle() {
   const isDark = theme === "dark";
 
   return (
-    <motion.div className="fixed right-0 top-10 z-40 overflow-hidden p-0 xs:right-0 xs:top-0 xs:m-0">
+    <motion.div className="pointer-events-auto fixed right-0 top-10 z-40 overflow-hidden p-0 xs:right-0 xs:top-0 xs:m-0">
       <motion.button
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}

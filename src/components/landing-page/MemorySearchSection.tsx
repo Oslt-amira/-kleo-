@@ -4,8 +4,7 @@ import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { Search } from "lucide-react";
-import { motion } from "framer-motion";
-
+import { motion } from "motion/react";
 gsap.registerPlugin(ScrollTrigger);
 
 const images = [
@@ -18,6 +17,7 @@ const images = [
 
 export default function MemorySearchSection() {
   const sectionRef = useRef(null);
+  const searchBarRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const phrase = " March Graphic designs";
   const [displayedText, setDisplayedText] = useState("");
@@ -52,7 +52,6 @@ export default function MemorySearchSection() {
     return () => clearInterval(interval);
   }, []);
 
-  // Scroll-trigger text
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".memory-text", {
@@ -115,15 +114,15 @@ export default function MemorySearchSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[40rem] w-full items-center justify-center overflow-hidden max-lg:isolate lg:h-screen lg:min-h-0"
+      className="story-scene relative flex min-h-[40rem] w-full items-center justify-center overflow-hidden max-lg:isolate lg:h-screen lg:min-h-0"
     >
       {/* Left Text */}
-      <div className="absolute left-5 right-5 top-12 z-10 max-w-md sm:left-8 lg:right-auto lg:top-44 lg:-translate-y-1/2">
+      <div className="absolute left-5 right-5 top-16 z-10 max-w-md sm:left-8 lg:right-auto lg:top-40">
         <motion.h2
           initial={{ y: 80, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
+          className="relative editorial-heading text-4xl text-stone-800 dark:text-stone-200 sm:text-6xl"
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="relative font-serif text-4xl leading-snug tracking-tight text-stone-800 dark:text-stone-200 sm:text-[2.75rem]"
         >
           Search your <br />
           memories instantly
@@ -131,23 +130,30 @@ export default function MemorySearchSection() {
         <motion.p
           initial={{ y: 80, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
+          className="memory-text editorial-copy mt-5 max-w-sm text-base text-stone-600 dark:text-stone-400"
           transition={{ duration: 1.2, ease: "easeOut" }}
-          className="memory-text text-lg text-neutral-400"
         >
-          Kleo lets you resurface emotions, thoughts, or events like browsing
-          your mind’s archive.
+          Find a date, image, note, or half-remembered moment. Bring it back into
+          view.
         </motion.p>
       </div>
 
       {/* Right: Typing + Images */}
-      <div className="absolute left-1/2 top-[65%] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-64 lg:top-1/2 lg:-z-10 lg:translate-x-0">
+      <div className="absolute left-1/2 top-[67%] z-10 -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-64 lg:top-1/2 lg:translate-x-0">
         {/* Typing */}
-        <div className="flex w-56 items-center gap-2 rounded-xl bg-neutral-800/15 px-4 py-3 pr-6 shadow-lg backdrop-blur-md">
-          <Search strokeWidth={0.75} className="text-stone-400" />
-          <motion.span className="whitespace-pre text-sm font-light text-stone-500">
+        <div
+          ref={searchBarRef}
+          role="search"
+          aria-label="Search your memories"
+          className="glass-surface flex w-[min(22rem,calc(100vw-2.5rem))] items-center gap-3 rounded-full p-2.5 pr-5 shadow-xl shadow-stone-900/[0.09] transition-shadow duration-500 hover:shadow-2xl hover:shadow-stone-900/[0.12]"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-400/30 bg-white/45 text-stone-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-stone-300">
+            <Search size={17} strokeWidth={1.5} />
+          </span>
+          <motion.span className="min-w-0 flex-1 whitespace-pre text-sm font-medium tracking-[0.01em] text-stone-700 dark:text-stone-200">
             {displayedText}
             <motion.span
-              className="ml-0.5 inline-block h-[1em] w-[1px] bg-stone-500"
+              className="ml-0.5 inline-block h-[1em] w-[1px] bg-[#9b6659]"
               animate={{ opacity: [0, 1] }}
               transition={{
                 repeat: Infinity,

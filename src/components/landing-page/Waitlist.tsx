@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 import { useState, useEffect } from "react";
 import Noise from "./Noise";
@@ -34,6 +34,12 @@ export default function WaitlistComponent() {
     });
 
     if (res.ok) {
+      const data = await res.json();
+      if (typeof data.count === "number") {
+        window.dispatchEvent(
+          new CustomEvent("waitlist-count", { detail: { count: data.count } }),
+        );
+      }
       setStatus("success");
       setEmail("");
     } else {
@@ -43,14 +49,14 @@ export default function WaitlistComponent() {
 
   return (
     <div className="flex min-h-[100svh] w-full items-center justify-center px-5 py-12 sm:px-12 sm:py-20 lg:h-screen lg:min-h-0 lg:w-auto lg:px-20">
+      <div className="pointer-events-none absolute inset-0 z-[-2] bg-[radial-gradient(ellipse_at_50%_20%,rgba(255,255,255,0.6),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_50%_20%,rgba(255,255,255,0.04),transparent_65%)]" />
       <Noise
         patternSize={250}
         patternScaleX={1}
         patternScaleY={1}
-        patternRefreshInterval={2}
-        patternAlpha={20}
+        patternRefreshInterval={4}
+        patternAlpha={9}
       />
-      <div className="pointer-events-none absolute inset-0 z-[-2] bg-stone-200 opacity-50 [mask-image:radial-gradient(circle_at_center,transparent_50%,gray_100%)] dark:bg-stone-900" />
       {showModal ? (
         <WaitlistModal onClose={closeModal} />
       ) : (

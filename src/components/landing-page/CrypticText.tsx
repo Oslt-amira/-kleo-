@@ -11,6 +11,7 @@ interface CrypticTextProps {
   characters?: string;
   className?: string;
   style?: React.CSSProperties;
+  startEvent?: string;
 }
 
 const scrambleChars =
@@ -25,11 +26,13 @@ export default function CrypticText({
   characters = scrambleChars,
   className = "",
   style = {},
+  startEvent,
 }: CrypticTextProps) {
   const [displayText, setDisplayText] = useState<string>(text);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
   const ref = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const startScramblingRef = useRef<() => void>(() => {});
 
   const getNextIndex = (set: Set<number>): number => {
     const len = text.length;
@@ -79,12 +82,22 @@ const shuffleText = (revealedSet: Set<number>) => {
       setDisplayText(shuffleText(next));
     }, speed);
   };
+  startScramblingRef.current = startScrambling;
 
   useEffect(() => {
+    const start = () => startScramblingRef.current();
+    if (startEvent) {
+      window.addEventListener(startEvent, start);
+      return () => {
+        window.removeEventListener(startEvent, start);
+        if (intervalRef.current) clearInterval(intervalRef.current);
+      };
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          startScrambling();
+          start();
         }
       },
       { threshold: 0.1 },
@@ -94,7 +107,7 @@ const shuffleText = (revealedSet: Set<number>) => {
       if (ref.current) observer.unobserve(ref.current);
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, []);
+  }, [startEvent]);
 
   return (
     <div ref={ref} className={className} style={style}>

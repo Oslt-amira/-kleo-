@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useLayoutEffect, useState } from "react";
 import {
   motion,
@@ -7,7 +9,7 @@ import {
   useMotionValue,
   useVelocity,
   useAnimationFrame,
-} from "framer-motion";
+} from "motion/react";
 import { debounce } from "lodash";
 
 interface VelocityMapping {

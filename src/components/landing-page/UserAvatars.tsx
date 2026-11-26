@@ -1,7 +1,29 @@
 "use client";
+import { useEffect, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function UserAvatars() {
+  const [joinedCount, setJoinedCount] = useState(130);
+
+  useEffect(() => {
+    const updateCount = (count: number) => {
+      setJoinedCount(130 + Math.floor(count / 10) * 10);
+    };
+    const onWaitlistCount = (event: Event) => {
+      const count = (event as CustomEvent<{ count: number }>).detail?.count;
+      if (typeof count === "number") updateCount(count);
+    };
+
+    window.addEventListener("waitlist-count", onWaitlistCount);
+    fetch("/api/waitlist")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (typeof data?.count === "number") updateCount(data.count);
+      })
+      .catch(() => undefined);
+    return () => window.removeEventListener("waitlist-count", onWaitlistCount);
+  }, []);
+
   return (
     <div className="mt-8 flex items-center">
       <div className="mr-3 flex -space-x-4">
@@ -28,7 +50,7 @@ export default function UserAvatars() {
         </Avatar>
       </div>
       <span className="text-sm text-stone-500/80 dark:text-stone-400/60">
-        ~ 130+ People already joined
+        {joinedCount}+ people have joined
       </span>
     </div>
   );

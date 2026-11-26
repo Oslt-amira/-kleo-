@@ -1,60 +1,36 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 import MediaRotator from "./MediaRouter";
 
 export default function AnimatedBlock() {
-  const { ref, inView } = useInView({
-    threshold: 0.2,
-    triggerOnce: false, // <— allow retriggering on scroll up/down
-  });
-
   return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: 0.2,
-            ease: [0.25, 0.1, 0.25, 1],
-          },
-        },
-      }}
-      className="mx-auto my-10 flex max-w-3xl max-lg:min-h-[27svh] max-lg:px-5 max-lg:py-8 lg:h-[27vh] flex-col items-center justify-center space-y-4 text-center font-serif"
-    >
-      <motion.p
-        variants={{
-          hidden: { opacity: 0, y: 40, filter: "blur(4px)" },
-          visible: { opacity: 1, y: 0, filter: "blur(0px)" },
-        }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="text-xl leading-snug text-stone-600 opacity-85"
-      >
-        Plan the moment — capture the essence
-      </motion.p>
+    <>
+      <div className="hero-story-video pointer-events-none absolute left-[29%] top-[77%] z-40 h-[22%] w-[42%] overflow-hidden rounded-3xl border border-white/35 bg-stone-950 shadow-[0_24px_80px_-18px_rgba(0,0,0,0.65)] ring-1 ring-black/10 opacity-0 lg:left-[38%] lg:w-[24%]">
+        <div className="hero-story-video-depth absolute inset-0">
+          <video
+            src="/mannifestoo.mp4"
+            className="h-full w-full object-cover"
+            muted
+            autoPlay
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+        </div>
+      </div>
 
-      <motion.p
-        variants={{
-          hidden: { opacity: 0, y: 40, filter: "blur(4px)" },
-          visible: { opacity: 1, y: 0, filter: "blur(0px)" },
-        }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="flex items-center max-lg:flex-wrap justify-center gap-1 text-sm font-light text-stone-600/60"
-      >
-        blending calendar structure with
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="inline-block w-[10ch]"
-        >
-          <MediaRotator />
-        </motion.span>
-      </motion.p>
-    </motion.div>
+      <div className="hero-outro pointer-events-none invisible absolute inset-0 z-50 flex h-full w-full flex-col items-center justify-center gap-5 px-5 text-center opacity-0">
+        <p className="hero-outro-title editorial-heading max-w-3xl text-3xl text-stone-800 dark:text-stone-200 sm:text-5xl lg:text-6xl">
+          Plan with intention. Keep what you want to remember.
+        </p>
+
+        <p className="hero-outro-support editorial-copy flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-light text-stone-600/75 dark:text-stone-300/75 sm:text-base">
+          <span className="hero-outro-support-copy">A calendar with room for</span>
+          <span className="hero-outro-media-pill inline-block min-w-[10ch]">
+            <MediaRotator />
+          </span>
+        </p>
+      </div>
+    </>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
-
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Image from "next/image";
 import ThemeToggle from "./ThemeToggle";
 import { useRouter } from "next/navigation";
@@ -24,23 +23,25 @@ export function NavBar() {
   const router = useRouter();
 
   return (
-    <motion.div className="flex w-full flex-row justify-center lg:min-w-fit">
+    <motion.div className="fixed inset-x-0 top-0 z-[100] flex w-full flex-row justify-center pointer-events-none lg:min-w-fit">
       <motion.nav
-        className="fixed top-0 z-40 mt-3 flex justify-between rounded-[14px] border-gray-200/50 shadow-md shadow-stone-300/25 backdrop-blur-sm dark:border-stone-800 dark:shadow-stone-500/25 max-lg:inset-x-3 max-lg:min-h-11 max-lg:items-center max-lg:gap-1 max-lg:border max-lg:bg-stone-100/80 max-lg:px-1 max-lg:py-1 dark:max-lg:bg-stone-800/80 sm:mt-5 sm:max-lg:inset-x-auto sm:max-lg:min-w-[28rem] sm:max-lg:gap-4 sm:max-lg:px-2 lg:h-9 lg:w-2/6 lg:overflow-hidden lg:bg-stone-100/60 lg:p-2 dark:lg:bg-stone-800/40"
+        className="glass-surface pointer-events-auto relative mt-3 flex justify-between rounded-full px-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-stone-900/65 max-lg:mx-3 max-lg:min-h-12 max-lg:items-center max-lg:gap-1 max-lg:py-1 sm:mt-5 sm:px-0 sm:max-lg:mx-0 sm:max-lg:min-w-[28rem] sm:max-lg:gap-4 lg:h-12 lg:w-[37rem] lg:overflow-hidden"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
       >
         {/* Logo */}
-        <div className="flex items-center font-semibold text-stone-800 dark:text-stone-100 max-lg:shrink-0 max-lg:px-1 lg:px-2">
-          <Image
-            src="/kleoLogo2.svg"
-            alt="Main"
-            width={30}
-            height={30}
-            className="opacity-75 filter dark:invert"
-            unoptimized
-          />
+        <div className="flex items-center font-semibold text-stone-800 dark:text-stone-100 max-lg:shrink-0 max-lg:px-1 sm:pl-2 lg:px-2">
+          <a href="#top" aria-label="Back to top">
+            <Image
+              src="/kleoLogo2.svg"
+              alt="Kleo"
+              width={40}
+              height={40}
+              className="opacity-75 filter dark:invert"
+              unoptimized
+            />
+          </a>
         </div>
 
         {/* Navigation Items */}
@@ -52,7 +53,21 @@ export function NavBar() {
               initial="hidden"
               animate="visible"
               variants={itemVariants}
-              href={`#${item.toLowerCase()}`}
+              href={item === "Manifesto" ? "#manifesto" : `#${item.toLowerCase()}`}
+              onClick={item === "Manifesto" ? (event) => {
+                event.preventDefault();
+                const journey = document.getElementById("manifesto");
+                if (!journey) return;
+
+                const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const top = journey.getBoundingClientRect().top + window.scrollY;
+
+                window.history.replaceState(null, "", "#manifesto");
+                window.scrollTo({
+                  top,
+                  behavior: reducedMotion ? "auto" : "smooth",
+                });
+              } : undefined}
               className="cursor-pointer text-stone-600/80 transition-colors hover:text-stone-900 dark:text-stone-300 dark:hover:text-white max-lg:flex max-lg:min-h-11 max-lg:items-center"
             >
               {item}
@@ -66,7 +81,7 @@ export function NavBar() {
             transition: { duration: 0.2 },
           }}
           whileTap={{ scale: 0.9 }}
-          className="flex items-center justify-center rounded-md border border-stone-600/80 py-1 text-center text-xs text-stone-600 dark:border-stone-200/80 dark:text-stone-200 max-lg:min-h-9 max-lg:shrink-0 max-lg:px-2 sm:mx-2 sm:px-3 sm:text-sm"
+          className="eyebrow flex items-center justify-center rounded-full border border-stone-800/80 bg-stone-900 px-6 py-1.5 text-center text-[0.58rem] text-stone-50 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#773f38] dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white max-lg:min-h-9 max-lg:shrink-0"
           onClick={() => router.push("/waitlist")}
         >
           Join
