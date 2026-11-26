@@ -305,7 +305,7 @@ export function Hero() {
         y: 0,
         duration: 0.2,
         ease: "power2.out",
-        onStart: () => window.dispatchEvent(new Event("manifesto-caption-reveal")),
+        onStart: () => { window.dispatchEvent(new Event("manifesto-caption-reveal")); },
       }, 1.5);
       if (manifestoLeadSplit) {
         timeline.to(manifestoLeadSplit.lines, {
