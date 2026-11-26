@@ -25,7 +25,7 @@ export function NavBar() {
   return (
     <motion.div className="fixed inset-x-0 top-0 z-[100] flex w-full flex-row justify-center pointer-events-none lg:min-w-fit">
       <motion.nav
-        className="glass-surface pointer-events-auto relative mt-3 flex justify-between rounded-full px-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-stone-900/65 max-lg:mx-3 max-lg:min-h-12 max-lg:items-center max-lg:gap-1 max-lg:py-1 max-[374px]:mx-2 max-[374px]:gap-0 sm:mt-5 sm:px-0 sm:max-lg:mx-0 sm:max-lg:min-w-[28rem] sm:max-lg:gap-4 lg:h-12 lg:w-[37rem] lg:overflow-hidden"
+        className="glass-surface pointer-events-auto relative mt-3 flex justify-between rounded-full px-2 shadow-lg shadow-stone-900/5 dark:border-white/10 dark:bg-stone-900/65 max-lg:mx-3 max-lg:min-h-12 max-lg:items-center max-lg:gap-1 max-lg:py-1 max-[374px]:mx-2 max-[374px]:gap-0 max-sm:mx-0 max-sm:w-[90vw] sm:mt-5 sm:px-0 sm:max-lg:mx-0 sm:max-lg:min-w-[28rem] sm:max-lg:gap-4 lg:h-12 lg:w-[37rem] lg:overflow-hidden"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
@@ -77,14 +77,16 @@ export function NavBar() {
 
         <motion.button
           whileHover={{
-            scale: 1.05,
-            transition: { duration: 0.2 },
+            scale: 1.035,
+            y: -1.5,
+            transition: { type: "spring", stiffness: 420, damping: 24 },
           }}
-          whileTap={{ scale: 0.9 }}
-          className="eyebrow flex items-center justify-center rounded-full border border-stone-800/80 bg-stone-900 px-6 py-1.5 text-center text-[0.58rem] text-stone-50 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#773f38] dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white max-lg:min-h-9 max-lg:shrink-0 max-[374px]:px-3"
+          whileTap={{ scale: 0.96, y: 0, transition: { type: "spring", stiffness: 600, damping: 26 } }}
+          className="join-button group relative isolate flex items-center justify-center overflow-hidden rounded-full border border-stone-800/80 bg-stone-900 px-6 py-1.5 text-center text-[0.58rem] text-stone-50 shadow-sm dark:border-stone-200 dark:bg-stone-100 dark:text-stone-900 max-lg:min-h-9 max-lg:shrink-0 max-[374px]:px-3"
           onClick={() => router.push("/waitlist")}
         >
-          Join
+          <span className="join-button-sheen" aria-hidden="true" />
+          <span className="eyebrow relative z-10">Join</span>
         </motion.button>
       </motion.nav>
       <ThemeToggle />

@@ -2,6 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .join-button {
+    transition:
+      background-color 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .join-button:hover {
+    border-color: #773f38;
+    background-color: #773f38;
+    box-shadow: 0 9px 24px rgb(40 27 23 / 22%), inset 0 1px 0 rgb(255 255 255 / 18%);
+  }
+
+  .join-button:active {
+    box-shadow: 0 3px 10px rgb(40 27 23 / 18%), inset 0 1px 2px rgb(0 0 0 / 12%);
+  }
+
+  .join-button-sheen {
+    position: absolute;
+    z-index: 1;
+    inset: -60% auto -60% -45%;
+    width: 38%;
+    transform: translateX(-180%) rotate(18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 24%), transparent);
+    transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .join-button:hover .join-button-sheen {
+    transform: translateX(470%) rotate(18deg);
+  }
+
+  .dark .join-button:hover {
+    border-color: #fff;
+    background-color: #fff;
+    box-shadow: 0 9px 24px rgb(0 0 0 / 30%), inset 0 1px 0 rgb(255 255 255 / 70%);
+  }
+
+  .dark .join-button-sheen {
+    background: linear-gradient(90deg, transparent, rgb(119 63 56 / 16%), transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .join-button,
+    .join-button-sheen,
+    .join-button .eyebrow {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
 @layer base {
   :root {
     --background: 38 34% 94%;
@@ -260,11 +312,11 @@ body::after {
   background: transparent;
 }
 .editorial-cursor.is-interactive {
-  width: 54px;
-  height: 54px;
+  width: 42px;
+  height: 42px;
   border-color: rgb(240 232 220 / 0.9);
-  background: rgb(83 69 56 / 0.88);
-  mix-blend-mode: normal;
+  background: transparent;
+  mix-blend-mode: difference;
 }
 .editorial-cursor.is-pressed {
   scale: 0.88;

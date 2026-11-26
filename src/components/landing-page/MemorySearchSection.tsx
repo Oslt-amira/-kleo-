@@ -76,13 +76,22 @@ export default function MemorySearchSection() {
         if (!img) return;
         const angle = (Math.PI * 2 * i) / images.length;
         const desktopRadius = i % 2 === 0 ? 300 : 250;
-        const radius = window.innerWidth >= 1024
-          ? desktopRadius
-          : Math.min(window.innerWidth * 0.25, desktopRadius);
+        const isMobile = window.innerWidth < 1024;
+        const mobileArc = [
+          { x: -0.35, y: -0.24 },
+          { x: -0.2, y: -0.39 },
+          { x: 0, y: -0.45 },
+          { x: 0.2, y: -0.39 },
+          { x: 0.35, y: -0.24 },
+        ][i];
+        const mobileVerticalSpread = Math.min(window.innerWidth, 420);
+        const radius = isMobile ? window.innerWidth : desktopRadius;
         return gsap
           .to(img, {
-            x: Math.cos(angle) * radius,
-            y: Math.sin(angle) * radius,
+            x: isMobile ? window.innerWidth * mobileArc.x : Math.cos(angle) * radius,
+            y: isMobile
+              ? mobileVerticalSpread * mobileArc.y
+              : Math.sin(angle) * radius,
             scale: 1,
             opacity: 1,
             duration: 1,
@@ -114,14 +123,14 @@ export default function MemorySearchSection() {
   return (
     <section
       ref={sectionRef}
-      className="story-scene relative flex min-h-[40rem] w-full items-center justify-center overflow-hidden max-lg:isolate lg:h-screen lg:min-h-0"
+      className="story-scene relative flex min-h-[38rem] w-full items-center justify-center overflow-hidden max-lg:isolate sm:min-h-[40rem] lg:h-screen lg:min-h-0"
     >
       {/* Left Text */}
-      <div className="absolute left-5 right-5 top-16 z-10 max-w-md sm:left-8 lg:right-auto lg:top-40">
+      <div className="absolute left-5 right-5 top-12 z-10 max-w-md sm:left-8 lg:right-auto lg:top-32">
         <motion.h2
           initial={{ y: 80, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
-          className="relative editorial-heading text-4xl text-stone-800 dark:text-stone-200 sm:text-6xl"
+          className="relative editorial-heading text-[2rem] text-stone-800 dark:text-stone-200 sm:text-[3.25rem]"
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
           Search your <br />
@@ -139,7 +148,7 @@ export default function MemorySearchSection() {
       </div>
 
       {/* Right: Typing + Images */}
-      <div className="absolute left-1/2 top-[67%] z-10 -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-64 lg:top-1/2 lg:translate-x-0">
+      <div className="absolute left-1/2 top-[75%] z-10 -translate-x-1/2 -translate-y-1/2 sm:top-[78%] lg:left-auto lg:right-64 lg:top-1/2 lg:translate-x-0">
         {/* Typing */}
         <div
           ref={searchBarRef}
@@ -179,7 +188,7 @@ export default function MemorySearchSection() {
                 alt={`Memory ${i}`}
                 width={140}
                 height={180}
-                className="rounded-xl max-lg:h-auto max-lg:w-[min(24vw,9rem)]"
+                className="rounded-xl shadow-lg shadow-stone-900/15 max-lg:h-auto max-lg:w-[min(18vw,3.75rem)] sm:max-lg:w-[min(14vw,6rem)]"
               />
             </div>
           ))}

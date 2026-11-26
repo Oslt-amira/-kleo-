@@ -78,14 +78,14 @@ export default function FAQ() {
   };
   return (
     <div
-      className="story-scene relative flex h-full min-h-screen w-full flex-col px-5 pt-16 sm:px-8 lg:flex-row lg:pt-40"
+      className="story-scene relative flex h-full min-h-0 w-full flex-col px-5 pt-10 pb-12 sm:px-8 sm:pt-12 sm:pb-14 lg:min-h-[100svh] lg:flex-row lg:pt-32 lg:pb-0"
       id="faq"
     >
       <motion.h2
         initial={{ y: 80, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
-        className="editorial-heading relative z-20 mb-8 text-4xl text-stone-800 dark:text-stone-200 sm:text-6xl lg:mb-24"
+        className="editorial-heading relative z-20 mb-8 text-[2rem] text-stone-800 dark:text-stone-200 sm:text-[3.25rem] lg:mb-24"
       >
         Cut Through the Noise—
         <br />
@@ -96,12 +96,12 @@ export default function FAQ() {
         {faqItems.map((item) => (
           <details
             key={item.id}
-            className="mb-2 rounded-2xl border border-stone-400/35 bg-white/35 px-5 py-2 backdrop-blur-sm dark:border-stone-700/70 dark:bg-white/[0.035]"
+            className="mb-2 rounded-2xl border border-stone-400/35 bg-white/35 px-4 py-2 shadow-sm shadow-stone-900/[0.03] backdrop-blur-sm sm:px-5 dark:border-stone-700/70 dark:bg-white/[0.035]"
           >
-            <summary className="cursor-pointer py-2 text-base font-medium text-stone-800 dark:text-stone-200">
+            <summary className="list-none cursor-pointer py-2 text-base leading-snug font-medium text-stone-800 marker:content-none [&::-webkit-details-marker]:hidden dark:text-stone-200">
               {item.title}
             </summary>
-            <p className="editorial-copy pt-3 text-sm text-stone-600 dark:text-stone-300">
+            <p className="editorial-copy pt-2 pb-2 text-sm text-stone-600 dark:text-stone-300">
               {item.description}
             </p>
           </details>

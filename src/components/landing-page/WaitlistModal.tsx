@@ -18,6 +18,10 @@ export default function WaitlistModal({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.9 }}
         className="relative bg-transparent p-5 max-lg:my-auto max-lg:w-full max-lg:max-w-md lg:max-w-3xl lg:p-8"
+        role="dialog"
+        aria-modal="true"
+        aria-label="You joined the Kleo waitlist"
+        onClick={(event) => event.stopPropagation()}
       >
         <button
           onClick={onClose}

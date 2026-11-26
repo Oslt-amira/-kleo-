@@ -60,7 +60,7 @@ export default function Home() {
       ease: "power2.inOut",
     });
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.utils.toArray<HTMLElement>(".story-runway").forEach((runway) => {
         const scene = runway.querySelector<HTMLElement>(".story-scene");
         if (!scene) return;

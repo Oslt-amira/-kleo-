@@ -161,6 +161,7 @@ export default function Integrations() {
     const ctx = gsap.context(() => {
       if (prefersReducedMotion) return;
 
+      if (window.matchMedia("(min-width: 1024px)").matches) {
       const heading = container.querySelector<HTMLElement>(
         ".integrations-heading",
       );
@@ -236,6 +237,7 @@ export default function Integrations() {
           0.16 + index * 0.035,
         );
       });
+      }
 
     }, containerRef);
 
@@ -251,10 +253,10 @@ export default function Integrations() {
     <section
       ref={containerRef}
       id="integrations"
-      className="story-scene relative flex min-h-screen flex-col overflow-x-clip px-5 pt-16 pb-12 text-stone-900 max-lg:isolate max-lg:overflow-hidden sm:px-8 lg:pt-40 lg:pb-32"
+      className="story-scene relative flex flex-col overflow-x-clip px-5 pt-10 pb-10 text-stone-900 max-lg:isolate max-lg:overflow-hidden sm:px-8 sm:pt-12 sm:pb-12 lg:min-h-screen lg:pt-32 lg:pb-32"
     >
       <div className="relative z-20 mb-12 lg:mb-40">
-        <h2 className="integrations-heading editorial-heading relative z-20 mb-0 text-4xl text-stone-800 dark:text-stone-200 sm:text-6xl">
+        <h2 className="integrations-heading editorial-heading relative z-20 mb-0 text-[2rem] text-stone-800 dark:text-stone-200 sm:text-[3.25rem]">
           Your tools,
           <br />
           in one place.

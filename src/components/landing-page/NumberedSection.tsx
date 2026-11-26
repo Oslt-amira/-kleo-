@@ -64,10 +64,10 @@ export default function NumberedSection({
   return (
     <div className="horizontal-section relative flex w-full items-start max-lg:shrink-0 lg:h-screen">
       <div
-        className={`flex w-full flex-col px-5 py-10 max-lg:gap-6 max-lg:border-b sm:px-8 lg:h-screen lg:justify-between lg:px-2 lg:py-16 lg:pr-20 ${index === 3 ? "" : "lg:border-r border-stone-400/60 dark:border-stone-300/30"}`}
+        className={`flex w-full flex-col px-5 pt-7 pb-10 max-lg:gap-6 max-lg:border-b sm:px-8 lg:h-screen lg:justify-between lg:px-2 lg:pt-12 lg:pb-16 lg:pr-20 ${index === 3 ? "" : "lg:border-r border-stone-400/60 dark:border-stone-300/30"}`}
       >
         <div className={isEven ? "lg:order-2" : ""}>
-          <h2 className="font-serif text-4xl sm:text-6xl">{title}</h2>
+          <h2 className="font-serif text-[2rem] sm:text-[3.25rem]">{title}</h2>
         </div>
 
         <div className={isEven ? "lg:order-1" : "lg:mt-auto"}>
@@ -77,14 +77,14 @@ export default function NumberedSection({
         </div>
 
         {/* Floating Images */}
-        <div className="feature-media pointer-events-none relative flex flex-wrap items-center justify-center gap-4 lg:absolute lg:inset-0 lg:block">
+        <div className="feature-media pointer-events-none relative flex min-h-36 flex-wrap items-center justify-center gap-3 sm:min-h-44 sm:gap-4 lg:absolute lg:inset-0 lg:block">
           {media.map((item, i) => (
             <div
               key={i}
               ref={(el) => {
                 imageRefs.current[i] = el!;
               }}
-              className="feature-media-item relative w-[min(42%,12.5rem)] rounded-lg lg:absolute lg:w-auto lg:transition-all"
+              className="feature-media-item relative w-[min(44%,12.5rem)] overflow-hidden rounded-xl bg-white/40 shadow-md shadow-stone-900/10 dark:bg-white/5 lg:absolute lg:w-auto lg:transition-all"
               style={{
                 top: `${30 + i * 15 + (i > 1 ? -35 : 12)}%`,
                 left: isEven
