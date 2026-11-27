@@ -27,7 +27,7 @@ export default function ManifestoSectionAlt() {
           <p className="editorial-heading manifesto-headline max-w-5xl text-white">
             The day,
             <br />
-            <em>in full.</em>
+            in full.
           </p>
         </div>
 

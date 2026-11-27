@@ -103,12 +103,11 @@ export default function FeatureShowcase() {
       id="features"
       className="horizontal-container relative flex flex-col lg:flex-row"
     >
-      <section className="feature-intro-shell lg:min-w-screen flex h-full flex-col px-5 pt-5 pb-8 sm:p-8 sm:pt-6">
+      <section className="feature-intro-shell lg:min-w-screen flex h-full flex-col px-5 pb-8 pt-5 sm:p-8 sm:pt-6">
         <div className="max-w-xl">
-          <h1 className="feature-title font-serif text-[2rem] sm:text-[3.25rem]">
+          <h1 className="editorial-heading text-[2rem] text-stone-800 dark:text-stone-200 sm:text-[3.25rem]">
             Kleo's curated features
           </h1>
-          <p className="mt-2 text-lg font-thin italic">Beyond Scheduling</p>
         </div>
       </section>
 

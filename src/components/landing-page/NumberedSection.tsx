@@ -67,11 +67,13 @@ export default function NumberedSection({
         className={`flex w-full flex-col px-5 pt-7 pb-10 max-lg:gap-6 max-lg:border-b sm:px-8 lg:h-screen lg:justify-between lg:px-2 lg:pt-12 lg:pb-16 lg:pr-20 ${index === 3 ? "" : "lg:border-r border-stone-400/60 dark:border-stone-300/30"}`}
       >
         <div className={isEven ? "lg:order-2" : ""}>
-          <h2 className="font-serif text-[2rem] sm:text-[3.25rem]">{title}</h2>
+          <h2 className="editorial-heading text-[2rem] text-stone-800 dark:text-stone-200 sm:text-[3.25rem]">
+            {title}
+          </h2>
         </div>
 
         <div className={isEven ? "lg:order-1" : "lg:mt-auto"}>
-          <p className="text-sm leading-relaxed text-stone-700 dark:text-stone-400">
+          <p className="editorial-copy mt-5 max-w-sm text-base text-stone-600 dark:text-stone-400">
             {description}
           </p>
         </div>

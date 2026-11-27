@@ -439,10 +439,7 @@ body::after {
   line-height: 0.83;
   text-wrap: balance;
 }
-.manifesto-headline em {
-  font-weight: 400;
-  letter-spacing: -0.07em;
-}
+
 .manifesto-body p { max-width: 28rem; }
 .manifesto-copy { will-change: transform, opacity; }
 .manifesto-line {

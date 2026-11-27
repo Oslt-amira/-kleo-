@@ -147,8 +147,8 @@ export default function Home() {
         const track = featureTrackRef.current;
         if (!track) return;
 
-        gsap
-          .utils.toArray<HTMLElement>(".horizontal-section", track)
+        gsap.utils
+          .toArray<HTMLElement>(".horizontal-section", track)
           .slice(1)
           .forEach((panel) => {
             gsap.fromTo(
@@ -214,10 +214,7 @@ export default function Home() {
       <CanvasCursor />
 
       {/* Features Section - Horizontal Scroll */}
-      <section
-        id="features"
-        className="horizontal-container relative mt-10"
-      >
+      <section id="features" className="horizontal-container relative mt-10">
         <div
           ref={featureViewportRef}
           className="horizontal-viewport lg:h-screen lg:overflow-hidden"
@@ -231,9 +228,6 @@ export default function Home() {
                 <h1 className="feature-title editorial-heading text-3xl sm:text-5xl">
                   Kleo’s collection of curated features
                 </h1>
-                <p className="editorial-copy mt-3 text-lg italic text-stone-600 dark:text-stone-400">
-                  Beyond Scheduling
-                </p>
               </div>
             </section>
 
